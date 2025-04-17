@@ -1,4 +1,4 @@
-
+🏠 EasyREST
 
 **EasyREST** turns your relational database into a fully featured, secure RESTful CRUD microservice - no boilerplate code required. Think of it as **PostgREST**, but not limited to PostgreSQL: out of the box, it works with **SQLite**, **MySQL**, **PostgreSQL**, and adds built‑in **ETag caching**.
 
