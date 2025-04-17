@@ -1,73 +1,93 @@
-### 📌 **How to Install Binaries**
+### 📌 **How to Install EasyREST and Plugins via Binaries**
 
-#### **Step 1: Download the Release Binary from GitHub**
-Find the latest release on your project's **GitHub Releases** page. If your repository is `github.com/onegreyonewhite/easyrest`, the release page is:
+#### **Step 1: Download the Release Binaries from GitHub**
+1. Determine your platform and architecture:
+   ```bash
+   uname -m && uname -s
+   ```
+   - `x86_64` → `amd64`  
+   - `aarch64` → `arm64`  
+   - `Linux`   → `linux`  
+   - `Darwin`  → `darwin` (macOS)  
 
-👉 [https://github.com/onegreyonewhite/easyrest/releases](https://github.com/onegreyonewhite/easyrest/releases)
+2. Set your architecture string:
+   ```bash
+   BIN_ARCH="linux-amd64"  # Change based on your system (e.g., darwin-arm64)
+   ```
 
-To download the correct binary for your system, first, determine your platform and architecture:
+3. Download `easyrest-server` and all official plugins:
+   ```bash
+   # Core server
+   curl -L -o easyrest-server \
+     https://github.com/onegreyonewhite/easyrest/releases/latest/download/easyrest-server-$BIN_ARCH
 
+   # Built‑in SQLite plugin
+   curl -L -o easyrest-plugin-sqlite \
+     https://github.com/onegreyonewhite/easyrest/releases/latest/download/easyrest-plugin-sqlite-$BIN_ARCH
+
+   # MySQL plugin
+   curl -L -o easyrest-plugin-mysql \
+     https://github.com/onegreyonewhite/easyrest-plugin-mysql/releases/latest/download/easyrest-plugin-mysql-$BIN_ARCH
+
+   # PostgreSQL plugin
+   curl -L -o easyrest-plugin-postgres \
+     https://github.com/onegreyonewhite/easyrest-plugin-postgres/releases/latest/download/easyrest-plugin-postgres-$BIN_ARCH
+
+   # Redis cache plugin
+   curl -L -o easyrest-plugin-redis \
+     https://github.com/onegreyonewhite/easyrest-plugin-redis/releases/latest/download/easyrest-plugin-redis-$BIN_ARCH
+   ```
+
+4. Make all downloaded files executable:
+   ```bash
+   chmod +x easyrest-server \
+            easyrest-plugin-sqlite \
+            easyrest-plugin-mysql \
+            easyrest-plugin-postgres \
+            easyrest-plugin-redis
+   ```
+
+#### **Step 2: Choose an Installation Directory in `PATH`**
+1. View your current `PATH` entries:
+   ```bash
+   echo $PATH | tr ':' '\n'
+   ```
+2. Common directories:
+   - `/usr/local/bin` (requires `sudo`)
+   - `$HOME/.local/bin` (no sudo needed)
+3. Set your install directory, for example:
+   ```bash
+   INSTALL_DIR="$HOME/.local/bin"
+   mkdir -p "$INSTALL_DIR"
+   ```
+
+#### **Step 3: Move Binaries to Your `PATH`**
 ```bash
-uname -m && uname -s
-```
-- `x86_64` → `amd64`
-- `aarch64` → `arm64`
-- `Linux` → `linux`
-- `Darwin` → `darwin` (macOS)
-
-Set your architecture string:
-
-```bash
-BIN_ARCH="linux-amd64"  # Change based on your system
-```
-
-Now download the binaries (replace `VERSION` with the latest version, e.g., `v1.2.3`):
-
-```bash
-curl -L -o easyrest-plugin-sqlite https://github.com/onegreyonewhite/easyrest/releases/latest/download/easyrest-plugin-sqlite-$BIN_ARCH
-curl -L -o easyrest-server https://github.com/onegreyonewhite/easyrest/releases/latest/download/easyrest-server-$BIN_ARCH
-```
-
-Make them executable:
-```bash
-chmod +x easyrest-plugin-sqlite easyrest-server
-```
-
-#### **Step 2: Choose a Directory in `PATH`**
-Check which directories are in your `PATH`:
-```bash
-echo $PATH | tr ':' '\n'
-```
-Common options include:
-- `/usr/local/bin` (for all users, requires `sudo`)
-- `$HOME/.local/bin` (for the current user only)
-
-Set your installation directory:
-```bash
-INSTALL_DIR="$HOME/.local/bin"
-```
-Create the directory if it doesn’t exist:
-```bash
-mkdir -p "$INSTALL_DIR"
-```
-
-#### **Step 3: Move Binaries to `PATH`**
-Move the downloaded binaries to your chosen directory:
-
-```bash
-mv easyrest-plugin-sqlite "$INSTALL_DIR/easyrest-plugin-sqlite"
-mv easyrest-server "$INSTALL_DIR/easyrest-server"
+mv easyrest-server           "$INSTALL_DIR/easyrest-server"
+mv easyrest-plugin-sqlite    "$INSTALL_DIR/easyrest-plugin-sqlite"
+mv easyrest-plugin-mysql     "$INSTALL_DIR/easyrest-plugin-mysql"
+mv easyrest-plugin-postgres  "$INSTALL_DIR/easyrest-plugin-postgres"
+mv easyrest-plugin-redis     "$INSTALL_DIR/easyrest-plugin-redis"
 ```
 
 #### **Step 4: Verify Installation**
-Check if the binaries are accessible:
-```bash
-which easyrest-plugin-sqlite
-which easyrest-server
-```
-Run the binaries to confirm they work (if a `--version` flag is available):
-```bash
-easyrest-server --version
-```
+1. Ensure each binary is found:
+   ```bash
+   which easyrest-server
+   which easyrest-plugin-sqlite
+   which easyrest-plugin-mysql
+   which easyrest-plugin-postgres
+   which easyrest-plugin-redis
+   ```
+2. Check versions (if supported):
+   ```bash
+   easyrest-server --version
+   easyrest-plugin-sqlite --version
+   easyrest-plugin-mysql --version
+   easyrest-plugin-postgres --version
+   easyrest-plugin-redis --version
+   ```
 
-That’s it! Now `easyrest-plugin-sqlite` and `easyrest-server` can be executed from anywhere. 🚀
+---
+
+🚀 Now you can invoke **easyrest-server** and connect to any of the installed plugins simply by configuring your YAML or environment variables as described in the main documentation.
