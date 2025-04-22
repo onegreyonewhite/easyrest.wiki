@@ -55,7 +55,7 @@ flowchart TD
 - **SQLite** (built in)  
 - **MySQL**  
 - **PostgreSQL**  
-- **Redis** (as an external CachePlugin)
+- **Redis** and **Valkey** (as an external CachePlugin)
 
 You can mix & match: use SQLite for dev, Postgres in prod, and Redis for ETag caching.
 
