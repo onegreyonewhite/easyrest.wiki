@@ -107,7 +107,7 @@ Parameter meaning | Value
 ### 7 .  Raw Results  
 *(identical to the user-supplied run, repeated here for completeness)*
 
-| Metric (60 s run) | **EasyREST 0.5.x** | **PostgREST 12.2.11** |
+| Metric (60 s run) | **EasyREST 0.8.x** | **PostgREST 12.2.11** |
 |-------------------|--------------------|-----------------------|
 | Requests/second   | **5663.7**         | 3794.0 |
 | Throughput MiB/s  | **15.08**          | 9.58 |
