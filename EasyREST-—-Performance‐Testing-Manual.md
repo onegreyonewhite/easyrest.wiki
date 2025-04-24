@@ -1,4 +1,3 @@
-## EasyREST — Performance-Testing Manual  
 This guide explains **exactly** how the benchmark above was produced so you can reproduce (or extend) it on any workstation with comparable resources. It is organised as a step-by-step recipe.
 
 ---
