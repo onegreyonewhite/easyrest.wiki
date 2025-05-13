@@ -80,7 +80,7 @@ services:
         condition: service_healthy
 
   easyrest:
-    image: onegreyonewhite/easyrest:latest
+    image: ghcr.io/onegreyonewhite/easyrest:latest
     build:
       context: https://github.com/onegreyonewhite/easyrest.git
       dockerfile: Dockerfile
