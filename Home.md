@@ -24,22 +24,38 @@ Developers shouldn’t have to re‑solve these common challenges every time the
 ```mermaid
 flowchart TD
     A[HTTP Request] -->|REST API| B[EasyREST Server]
-    B --> C{Authentication & Validation}
-    C -- Valid --> D[Process Request]
-    C -- Invalid --> E[401/400 Response]
+    B --> C{Authentication}
+    C -- Authenticated --> D[Process Request]
+    C -- Failed/No Auth --> E[401/403 Response]
     E --> N[HTTP Response]
-    D --> X{Apply Context?}
+    D -- Validate Scopes & Params --> D_VALID
+    D_VALID -- Valid --> X{Apply Context?}
+    D_VALID -- Invalid --> E2[400/403 Response]
+    E2 --> N
     X -- Yes --> Y[Replace request.* and erctx.* values]
     X -- No --> Z[Send as is]
     Y --> J[Plugin Client RPC Call]
     Z --> J[Plugin Client RPC Call]
-    J --> K["DB Plugin (e.g., SQLite)"]
+    J --> K["DB Plugin (e.g., SQLite, Postgres, MySQL, etc)"]
     K --> F[Build SQL Query]
     F --> L[Database]
     L --> M[Return Results to DB Plugin]
     M --> J2[Return Results to Plugin Client RPC Call]
     J2 --> B2[Return to EasyREST Server]
     B2 --> N[HTTP Response]
+
+    subgraph "Authentication Layer"
+        C
+        subgraph "Auth Plugins (Optional)"
+            P_Auth[Auth Plugin 1 e.g. JWT]
+            P_Auth2[Auth Plugin 2 e.g. OIDC]
+        end
+        C -->|Via Auth Plugins or Internal| P_Auth
+        C -->|Via Auth Plugins or Internal| P_Auth2
+        P_Auth ----> C
+        P_Auth2 ----> C
+    end
+
 ```
 
 1. **EasyREST Server** sits in front of your database.
