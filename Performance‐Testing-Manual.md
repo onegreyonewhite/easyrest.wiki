@@ -284,7 +284,7 @@ TOKENBENCH=$(python - <<'PY'
 import jwt, time, os, json, sys
 secret = "SMMDJHas78mV74GT749po1U1j97EkbXS"
 payload = {
-    "sub": 1,
+    "sub": "1",
     "role": "webuser",
     "iat": int(time.time()),
     "exp": int(time.time()) + 3600
